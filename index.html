@@ -1,155 +1,292 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#121212">
+<meta name="theme-color" content="#0f1115">
 <link rel="manifest" href="manifest.json">
-<title>Nihongodayo N1</title>
+<title>Nihongodayo · JLPT N1</title>
 <style>
-:root{color-scheme:dark;--bg:#121212;--card:#1e1e1e;--tx:#eee;--mut:#9a9a9a;--ac:#4fa3ff;--ok:#4caf50;--bad:#e05d5d;--line:#333}
+:root{color-scheme:dark;--bg:#0f1115;--card:#171a21;--line:#2a2f3a;--tx:#eef0f4;--mut:#8b93a3;--ac:#5b9dff;--ok:#2fbf71;--bad:#e5484d;--warn:#e0a84f}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif;min-height:100vh;padding:env(safe-area-inset-top,0) 16px env(safe-area-inset-bottom,0)}
-h1{font-size:20px;margin:16px 0 6px;cursor:pointer}
-.sub{color:var(--mut);font-size:13px;margin-bottom:14px}
-.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
-.day{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 0;text-align:center;font-size:15px;color:var(--tx);cursor:pointer}
-.day.locked{opacity:.3;cursor:default}
-.day.done{border-color:var(--ok)}
-.day small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
-.mode{display:flex;gap:6px;margin:6px 0 4px}
-.mode span{flex:1;text-align:center;padding:8px 0;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--mut);font-size:14px;cursor:pointer}
-.mode span.on{color:var(--tx);border-color:var(--ac)}
-.card{background:var(--card);border-radius:16px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin-top:14px;padding:18px;user-select:none;touch-action:pan-y}
-.big{font-size:44px;line-height:1.3}
-.reading{font-size:20px;color:var(--ac);margin-top:10px}
-.arti{font-size:18px;margin-top:10px;line-height:1.5}
-.hint{color:var(--mut);font-size:13px;margin-top:10px;text-align:center}
-.q{font-size:38px;text-align:center;margin:18px 0 4px;line-height:1.3}
-.qs{color:var(--mut);font-size:14px;text-align:center}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:760px;margin:0 auto;padding:14px 16px 40px}
+.title{font-size:22px;font-weight:700;margin:4px 0 12px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tab{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:9px 14px;font-size:15px;cursor:pointer;font-family:inherit}
+.tab.on{color:var(--ac);border-color:var(--ac)}
+.tab .n{color:var(--warn);font-size:12px;margin-left:4px}
+.bar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:16px;cursor:pointer;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.bar.open{border-color:var(--ac)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:-6px 0 14px;max-height:55vh;overflow:auto}
+.set-h{color:var(--mut);font-size:13px;margin:10px 6px 6px}
+.day{display:flex;justify-content:space-between;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:15px}
+.day:hover{background:#1f2430}
+.day.locked{opacity:.35;cursor:default}
+.day.cur{color:var(--ac)}
+.day .ok{color:var(--ok)}
+.hd{color:var(--mut);font-size:14px;text-align:center;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;margin-top:10px;user-select:none;touch-action:pan-y}
+.pos{color:var(--mut);font-size:14px;margin-bottom:10px}
+.big{font-size:72px;line-height:1.2;font-weight:600}
+.rd{font-size:22px;color:var(--ac);margin-top:12px}
+.ar{font-size:18px;margin-top:10px;line-height:1.5}
+.btns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:12px 16px;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.ok{color:var(--ok);border-color:var(--ok)}
+.btn.primary{color:var(--ac);border-color:var(--ac)}
+.btn:disabled{opacity:.4;cursor:default}
+.q{font-size:52px;font-weight:600;margin:6px 0 2px;line-height:1.3}
+.qa{color:var(--mut);font-size:16px;margin-bottom:6px}
 .opts{display:grid;gap:10px;margin-top:14px}
-.opt{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:14px;font-size:20px;text-align:left;cursor:pointer;font-family:inherit}
-.opt.ok{border-color:var(--ok)}.opt.ok::after{content:"  ✓";color:var(--ok)}
-.opt.bad{border-color:var(--bad)}
-.opt.small{font-size:16px}
-.prog{color:var(--mut);font-size:13px;text-align:center;margin-top:12px}
-.res{text-align:center;margin-top:40px}
-.res .score{font-size:44px}
+.opt{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:14px;font-size:22px;text-align:left;cursor:pointer;font-family:inherit}
+.opt.ok{border-color:var(--ok);color:var(--ok)}
+.opt.ok::after{content:"  ✓"}
+.opt.bad{border-color:var(--bad);color:var(--bad)}
+.prog{color:var(--mut);font-size:14px;text-align:center;margin-top:12px}
+.big-num{font-size:48px;font-weight:700;text-align:center;margin:20px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:15px}
+.empty{color:var(--mut);text-align:center;padding:40px 10px;font-size:15px}
 </style></head><body>
-<div id="app"></div>
+<div class="wrap">
+  <div class="title">Nihongodayo · JLPT N1</div>
+  <div class="tabs" id="tabs"></div>
+  <div id="app"></div>
+</div>
 <script src="vocab.js"></script>
 <script>
-const DAY=50;
-const DAYS=Math.ceil(VOCAB.length/DAY);
-const KEY='n1-app-progress';
-let prog=JSON.parse(localStorage.getItem(KEY)||'{}');   // {"0":{"done":true}}
-const app=document.getElementById('app');
-let S={view:'home',day:0,mode:'hafalan',i:0,quiz:[],score:0,answered:false};
-const save=()=>localStorage.setItem(KEY,JSON.stringify(prog));
-const isUnlocked=d=>d===0||(prog[d-1]&&prog[d-1].done);
-const isDone=d=>!!(prog[d]&&prog[d].done);
-const baseK=w=>w[0].replace('（する）','');
-const dayWords=d=>VOCAB.slice(d*DAY,(d+1)*DAY);
-const rnd=a=>a[Math.floor(Math.random()*a.length)];
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N = VOCAB.length, DAY = 30, SETSZ = 1000, KEY = 'n1-app3-v1';
+const DAYS = [];   // {g, set, dn, start, end}
+for (let s = 0; s * SETSZ < N; s++) {
+  const a0 = s * SETSZ, a1 = Math.min(N, (s + 1) * SETSZ);
+  let dn = 0;
+  for (let a = a0; a < a1; a += DAY) { DAYS.push({ g: DAYS.length, set: s, dn: dn, start: a, end: Math.min(a1, a + DAY) }); dn++; }
+}
+const SETS = [...new Set(DAYS.map(d => d.set))];
 
-// pengecoh kana: ganti satu karakter dengan yang mirip (gaya JLPT)
-const KANA_SIM={'か':'が','が':'か','き':'ぎ','ぎ':'き','く':'ぐ','ぐ':'く','け':'げ','げ':'け','こ':'ご','ご':'こ','さ':'ざ','ざ':'さ','し':'じ','じ':'し','す':'ず','ず':'す','せ':'ぜ','ぜ':'せ','そ':'ぞ','ぞ':'そ','た':'だ','だ':'た','ち':'ぢ','ぢ':'ち','つ':'づ','づ':'つ','て':'で','で':'て','と':'ど','ど':'と','は':'ば','ば':'は','ひ':'び','び':'ひ','ふ':'ぶ','ぶ':'ふ','へ':'べ','べ':'へ','ほ':'ぼ','ぼ':'ほ','い':'え','え':'い','お':'あ','あ':'お','ね':'ぬ','ぬ':'ね','ま':'む','む':'ぬ','れ':'わ','わ':'れ','や':'ゆ','ゆ':'や','き':'さ','ら':'さ','り':'い','ろ':'ろ','の':'ね','ん':'し'};
-function kanaDistractors(ans,n){
-  const set=new Set([ans]);let g=0;
-  while(set.size<n&&g++<300){
-    const p=Math.floor(Math.random()*ans.length),ch=ans[p],alt=KANA_SIM[ch];
-    if(alt) set.add(ans.slice(0,p)+alt+ans.slice(p+1));
+let prog = JSON.parse(localStorage.getItem(KEY) || '{}');
+prog.done = prog.done || {};      // {g: true}
+prog.hafal = prog.hafal || {};    // {wordIdx: true}
+prog.ulangi = prog.ulangi || [];  // [wordIdx,...]
+prog.day = prog.day || 0;
+const save = () => localStorage.setItem(KEY, JSON.stringify(prog));
+
+let cur = { tab: 'hafalan', listOpen: false, i: 0, showAns: false, quiz: null };
+const $app = document.getElementById('app'), $tabs = document.getElementById('tabs');
+
+const baseK = k => k.replace('（する）', '');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sample = (arr, n) => shuffle(arr).slice(0, n);
+
+const KANA_SIM = {'か':'が','が':'か','き':'ぎ','ぎ':'き','く':'ぐ','ぐ':'く','け':'げ','げ':'け','こ':'ご','ご':'こ','さ':'ざ','ざ':'さ','し':'じ','じ':'し','す':'ず','ず':'す','せ':'ぜ','ぜ':'せ','そ':'ぞ','ぞ':'そ','た':'だ','だ':'た','ち':'ぢ','ぢ':'ち','つ':'づ','づ':'つ','て':'で','で':'て','と':'ど','ど':'と','は':'ば','ば':'は','ひ':'び','び':'ひ','ふ':'ぶ','ぶ':'ふ','へ':'べ','べ':'へ','ほ':'ぼ','ぼ':'ほ','い':'え','え':'い','お':'あ','あ':'お','ね':'ぬ','ぬ':'ね','ま':'む','む':'ぬ','れ':'わ','わ':'れ','や':'ゆ','ゆ':'や','り':'い','の':'ね','ん':'し'};
+function kanaOpts(ans) {
+  const set = new Set([ans]); let g = 0;
+  while (set.size < 4 && g++ < 300) {
+    const p = Math.floor(Math.random() * ans.length), alt = KANA_SIM[ans[p]];
+    if (alt) set.add(ans.slice(0, p) + alt + ans.slice(p + 1));
   }
-  const pool=VOCAB.map(w=>w[1]).filter(r=>r.length===ans.length&&r!==ans);
-  for(const r of shuffle(pool)){ if(set.size>=n)break; set.add(r); }
+  const pool = VOCAB.map(w => w[1]).filter(r => r !== ans && r.length === ans.length);
+  for (const r of shuffle(pool)) { if (set.size >= 4) break; set.add(r); }
   return shuffle([...set]);
 }
-function kanjiDistractors(ans,n){
-  const len=[...ans].length;const set=new Set([ans]);
-  for(const w of shuffle(VOCAB)){ if(set.size>=n)break; const b=baseK(w); if([...b].length===len&&b!==ans) set.add(b); }
+function kanjiOpts(ans) {
+  const len = [...ans].length, set = new Set([ans]);
+  for (const w of shuffle(VOCAB)) { if (set.size >= 4) break; const b = baseK(w[0]); if (b !== ans && [...b].length === len) set.add(b); }
   return shuffle([...set]);
 }
-function makeQuiz(words){
-  return shuffle(words).map(w=>{
-    const k=baseK(w),r=w[1],a=w[2];
-    const t=Math.floor(Math.random()*3);
-    if(t===0) return {dir:'k2r',q:k,qs:a,ans:r,opts:kanaDistractors(r,4),kind:'kana'};
-    if(t===1) return {dir:'r2k',q:r,qs:'',ans:k,opts:kanjiDistractors(k,4),kind:'kanji'};
-    return {dir:'a2k',q:a,qs:'pilih kanji yang sesuai',ans:k,opts:kanjiDistractors(k,4),kind:'kanji'};
-  });
+// buat satu soal dari indeks kata global
+function makeQ(idx, type) {
+  const [k0, r, a] = VOCAB[idx], k = baseK(k0);
+  if (type === 0) return { idx, kind: 'k2r', q: k, qa: a, ans: r, opts: kanaOpts(r) };
+  if (type === 1) return { idx, kind: 'r2k', q: r, qa: '', ans: k, opts: kanjiOpts(k) };
+  return { idx, kind: 'a2k', q: a, qa: 'pilih kanji yang sesuai', ans: k, opts: kanjiOpts(k) };
 }
 
-function home(){
-  S.view='home';
-  app.innerHTML=`<h1>Nihongodayo N1 · Kosakata</h1><div class="sub">${VOCAB.length} kata · ${DAYS} hari · ${DAY} kata/hari · selesaikan kuis untuk membuka hari berikutnya</div>
-  <div class="days">${Array.from({length:DAYS},(_,d)=>`<div class="day ${isDone(d)?'done':''} ${isUnlocked(d)?'':'locked'}" ${isUnlocked(d)?`onclick="openDay(${d})"`:''}>Hari ${d+1}${isDone(d)?'<small>✓ selesai</small>':''}</div>`).join('')}</div>`;
+// ---------- DAFTAR HARI ----------
+function dayLabel(d) { return `Set ${d.set + 1} · Hari ${d.dn + 1} (${d.end - d.start} kata)`; }
+function isUnlocked(g) { return g === 0 || !!prog.done[g - 1]; }
+function currentDay() { return DAYS[prog.day]; }
+function renderTabs() {
+  const tabs = [['hafalan', 'Hafalan'], ['kuis', 'Kuis'], ['ulangi', 'Ulangi'], ['daftar', 'Daftar'], ['progres', 'Progres']];
+  $tabs.innerHTML = tabs.map(([k, l]) => `<button class="tab ${cur.tab === k ? 'on' : ''}" data-act="tab" data-tab="${k}">${l}${k === 'ulangi' && prog.ulangi.length ? `<span class="n">${prog.ulangi.length}</span>` : ''}</button>`).join('');
 }
-function openDay(d){S={...S,view:'day',day:d,mode:'hafalan',i:0};dayView()}
-function dayView(){
-  const words=dayWords(S.day);
-  app.innerHTML=`<h1 onclick="home()">‹ Hari ${S.day+1}</h1>
-  <div class="mode"><span class="${S.mode==='hafalan'?'on':''}" onclick="setMode('hafalan')">Hafalan</span><span class="${S.mode==='kuis'?'on':''}" onclick="setMode('kuis')">Kuis</span></div>
-  <div id="body"></div>`;
-  S.mode==='hafalan'?hafalanView(words):startQuiz(words);
+function renderList() {
+  let h = '';
+  for (const s of SETS) {
+    h += `<div class="set-h">Set ${s + 1}</div>`;
+    for (const d of DAYS.filter(x => x.set === s)) {
+      const un = isUnlocked(d.g), done = !!prog.done[d.g];
+      h += `<div class="day ${un ? '' : 'locked'} ${d.g === prog.day ? 'cur' : ''}" ${un ? `data-act="pick" data-g="${d.g}"` : ''}>
+        <span>Hari ${d.dn + 1} · ${d.end - d.start} kata</span><span class="ok">${done ? '✓' : (un ? '' : '🔒')}</span></div>`;
+    }
+  }
+  return `<div class="list">${h}</div>`;
 }
-function setMode(m){S.mode=m;S.i=0;dayView()}
+function renderBar() {
+  const d = currentDay();
+  return `<div class="bar ${cur.listOpen ? 'open' : ''}" data-act="toggleList"><span>${dayLabel(d)} ${prog.done[d.g] ? '✓' : ''}</span><span>${cur.listOpen ? '▲' : '▼'}</span></div>${cur.listOpen ? renderList() : ''}`;
+}
 
 // ---------- HAFALAN ----------
-let showAns=false;
-function hafalanView(words){
-  const b=document.getElementById('body');
-  const w=words[S.i];
-  const draw=()=>{
-    b.innerHTML=`<div class="card" id="card">${showAns
-      ?`<div class="big">${esc(baseK(w))}</div><div class="reading">${esc(w[1])}</div><div class="arti">${esc(w[2])}</div>`
-      :`<div class="big">${esc(baseK(w))}</div><div class="hint">ketuk untuk melihat kana &amp; arti</div>`}</div>
-    <div class="hint">${S.i+1}/${words.length} · geser kiri/kanan untuk pindah</div>`;
-    const c=document.getElementById('card');
-    c.onclick=()=>{showAns=!showAns;draw()};
-    attachSwipe(c,dx=>{ if(Math.abs(dx)>40){ S.i=(S.i+(dx<0?1:-1)+words.length)%words.length; showAns=false; draw(); } });
-  };
-  draw();
-}
-function attachSwipe(el,cb){
-  let sx=null;
-  el.ontouchstart=e=>{sx=e.touches[0].clientX};
-  el.ontouchend=e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;cb(dx)};
+function renderHafalan() {
+  const d = currentDay(), n = d.end - d.start;
+  if (cur.i >= n) cur.i = 0; if (cur.i < 0) cur.i = n - 1;
+  const idx = d.start + cur.i, [k0, r, a] = VOCAB[idx], k = baseK(k0);
+  const hafal = !!prog.hafal[idx];
+  return `${renderBar()}
+  <div class="card" id="card" data-swipe="1">
+    <div class="pos">Hari ${d.dn + 1} · ${cur.i + 1} / ${n}</div>
+    <div class="big">${esc(k)}</div>
+    ${cur.showAns ? `<div class="rd">${esc(r)}</div><div class="ar">${esc(a)}</div>` : ''}
+  </div>
+  <div class="btns">
+    <button class="btn" data-act="prev">← Sebelumnya</button>
+    <button class="btn" data-act="reveal">${cur.showAns ? 'Sembunyikan' : 'Tampilkan'}</button>
+    <button class="btn" data-act="next">Berikutnya →</button>
+  </div>
+  <div class="btns"><button class="btn ${hafal ? 'ok' : ''}" data-act="hafal">${hafal ? '✓ Sudah hafal' : 'Tandai sudah hafal'}</button></div>`;
 }
 
 // ---------- KUIS ----------
-function startQuiz(words){
-  S.quiz=makeQuiz(words);S.i=0;S.score=0;S.answered=false;quizView();
-}
-function quizView(){
-  const b=document.getElementById('body');
-  if(S.i>=S.quiz.length){
-    if(!isDone(S.day)){prog[S.day]={done:true,score:S.score,total:S.quiz.length};save()}
-    const nextOk=S.day+1<DAYS;
-    b.innerHTML=`<div class="res"><div class="score">${S.score}/${S.quiz.length}</div>
-    <div class="hint">${nextOk?'Hari berikutnya sudah terbuka.':'Ini adalah hari terakhir.'}</div>
-    <div class="opts"><div class="opt" onclick="startQuiz(dayWords(${S.day}))">Ulangi kuis</div><div class="opt" onclick="home()">Kembali ke daftar hari</div></div></div>`;
-    return;
+function startKuis(mode) {
+  const d = currentDay();
+  if (mode === 'day') {
+    // 100 soal dari kata di set yang sudah dipelajari sampai hari ini
+    const setStart = d.set * SETSZ;
+    const pool = []; for (let i = setStart; i < d.end; i++) pool.push(i);
+    const qs = [];
+    for (let i = 0; i < 100; i++) qs.push(makeQ(pool[i % pool.length], Math.floor(Math.random() * 3)));
+    cur.quiz = { mode, qs: shuffle(qs), i: 0, score: 0, answered: false, g: d.g, total: 100, wrong: [] };
+  } else {
+    // ulangi: kata yang pernah salah, diulang sampai benar
+    const list = shuffle(prog.ulangi.slice());
+    if (!list.length) { cur.quiz = null; return; }
+    cur.quiz = { mode, queue: list, answered: false, cur: null, total: list.length, score: 0 };
+    nextUlangi();
   }
-  const q=S.quiz[S.i];
-  const scoreRule=q.kind==='kana'?'pilih bacaan kana':'pilih kanji';
-  b.innerHTML=`<div class="q">${esc(q.q)}</div><div class="qs">${esc(q.qs||'')}</div>
-  <div class="hint" style="text-align:center">${scoreRule}</div>
-  <div class="opts">${q.opts.map((o,idx)=>`<div class="opt ${q.kind==='kana'?'':''}" data-v="${idx}" onclick="answer(this)">${esc(o)}</div>`).join('')}</div>
-  <div class="prog">${S.i+1}/${S.quiz.length} · benar ${S.score}</div>`;
-  S.answered=false;
-  // geser kiri/kanan untuk pindah soal
-  attachSwipe(b,dx=>{ if(Math.abs(dx)>60){ S.i=Math.max(0,Math.min(S.quiz.length-1,S.i+(dx<0?1:-1))); quizView(); } });
 }
-function answer(el){
-  if(S.answered)return;S.answered=true;
-  const q=S.quiz[S.i];
-  const v=el.textContent;
-  if(v===q.ans){el.classList.add('ok');S.score++}
-  else{el.classList.add('bad');[...el.parentElement.children].forEach(x=>{if(x.textContent===q.ans)x.classList.add('ok')})}
-  setTimeout(()=>{S.i++;quizView()},v===q.ans?550:1000);
+function nextUlangi() {
+  const q = cur.quiz;
+  if (!q.queue.length) { q.cur = null; return; }
+  q.cur = makeQ(q.queue[0], Math.floor(Math.random() * 3)); q.answered = false;
+}
+function renderKuis() {
+  const q = cur.quiz;
+  if (!q) return `${renderBar()}<div class="card"><div class="big-num">Kuis 100 soal</div>
+     <div class="hd">Soal diambil dari kata Set ${currentDay().set + 1} sampai Hari ${currentDay().dn + 1}.<br>Hari ini selesai setelah kuis selesai.</div></div>
+     <div class="btns"><button class="btn primary" data-act="startDay">Mulai kuis 100 soal</button></div>`;
+  if (q.mode === 'day') {
+    if (q.i >= q.qs.length) {
+      prog.done[q.g] = true; save();
+      const nextG = q.g + 1, hasNext = nextG < DAYS.length;
+      return `${renderBar()}<div class="card"><div class="big-num">${q.score} / ${q.total}</div>
+       <div class="hd">${hasNext ? 'Hari berikutnya sudah terbuka.' : 'Ini hari terakhir.'}${q.wrong.length ? `<br>${q.wrong.length} soal salah sudah masuk ke tab Ulangi.` : ''}</div></div>
+       <div class="btns"><button class="btn" data-act="startDay">Ulangi kuis</button></div>`;
+    }
+    const item = q.qs[q.i];
+    return `${renderBar()}${renderQ(item, q.i + 1, q.qs.length, q.score)}`;
+  }
+  // ulangi
+  if (!q.cur) return `<div class="card"><div class="big-num">Selesai</div><div class="hd">Semua kata di tab Ulangi sudah benar.</div></div>`;
+  return `${renderQ(q.cur, q.total - q.queue.length + 1, q.total, q.score, true)}`;
+}
+function renderQ(item, no, total, score, isUlangi) {
+  const qa = item.qa ? `<div class="qa">${esc(item.qa)}</div>` : '';
+  const label = item.kind === 'k2r' ? 'Pilih bacaan (kana)' : 'Pilih kanji yang benar';
+  return `<div class="card" style="min-height:240px;margin-top:10px"><div class="pos">${isUlangi ? 'Ulangi' : 'Kuis'} · ${no} / ${total}</div>
+    <div class="q">${esc(item.q)}</div>${qa}<div class="hd">${label}</div></div>
+    <div class="opts">${item.opts.map((o, i) => `<button class="opt" data-act="ans" data-v="${i}">${esc(o)}</button>`).join('')}</div>
+    <div class="prog">benar ${score}</div>`;
+}
+function answer(v) {
+  const q = cur.quiz; if (!q || q.answered) return;
+  const item = q.mode === 'day' ? q.qs[q.i] : q.cur;
+  if (!item) return;
+  q.answered = true;
+  const chosen = item.opts[v], correct = chosen === item.ans;
+  // tandai pilihan
+  document.querySelectorAll('.opt').forEach((el, i) => {
+    if (item.opts[i] === item.ans) el.classList.add('ok');
+    else if (i === v) el.classList.add('bad');
+  });
+  if (correct) {
+    q.score++;
+    if (q.mode === 'ulangi') {
+      prog.ulangi = prog.ulangi.filter(x => x !== item.idx); save();
+      q.queue.shift(); q.total = q.total; // total tetap
+    }
+  } else {
+    if (q.mode === 'day') { q.wrong.push(item.idx); if (!prog.ulangi.includes(item.idx)) prog.ulangi.push(item.idx); save(); }
+    else { q.queue.push(q.queue.shift()); }
+  }
+  setTimeout(() => {
+    if (q.mode === 'day') q.i++;
+    else nextUlangi();
+    render();
+  }, correct ? 550 : 1100);
 }
 
-window.home=home;window.openDay=openDay;window.setMode=setMode;window.startQuiz=startQuiz;window.dayWords=dayWords;window.answer=answer;
-home();
-if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+// ---------- ULANGI (tab) ----------
+function renderUlangi() {
+  if (!prog.ulangi.length) return `<div class="empty">Belum ada kata yang perlu diulangi.<br>Soal yang salah di kuis akan muncul di sini.</div>`;
+  if (!cur.quiz || cur.quiz.mode !== 'ulangi' || !cur.quiz.queue.length) startKuis('ulangi');
+  if (!cur.quiz) return `<div class="empty">Belum ada kata yang perlu diulangi.</div>`;
+  return renderKuis();
+}
+
+// ---------- PROGRES ----------
+function renderProgres() {
+  const totalDays = DAYS.length, doneDays = Object.keys(prog.done).length;
+  const hafalCount = Object.keys(prog.hafal).length;
+  let h = `<div class="stat"><b>Total hari selesai:</b> ${doneDays} / ${totalDays}</div>
+           <div class="stat"><b>Kata sudah hafal:</b> ${hafalCount} / ${N}</div>
+           <div class="stat"><b>Kata di tab Ulangi:</b> ${prog.ulangi.length}</div>`;
+  for (const s of SETS) {
+    const ds = DAYS.filter(d => d.set === s), dn = ds.filter(d => prog.done[d.g]).length;
+    const hf = ds.reduce((acc, d) => acc + d.end - d.start, 0);
+    const hc = Object.keys(prog.hafal).filter(i => Math.floor(i / SETSZ) === s).length;
+    h += `<div class="stat"><b>Set ${s + 1}</b> · hari selesai ${dn}/${ds.length} · hafal ${hc}/${hf}</div>`;
+  }
+  return h;
+}
+
+// ---------- HAFALAN NAV ----------
+function go(delta) { const n = currentDay().end - currentDay().start; cur.i = (cur.i + delta + n) % n; cur.showAns = false; render(); }
+
+// ---------- RENDER ----------
+function render() {
+  renderTabs();
+  let html = '';
+  if (cur.tab === 'hafalan') html = renderHafalan();
+  else if (cur.tab === 'kuis') html = renderKuis();
+  else if (cur.tab === 'ulangi') html = renderUlangi();
+  else if (cur.tab === 'daftar') html = `${renderBar()}<div class="hd">Pilih hari di atas. Hari berikutnya terbuka setelah kuis hari sebelumnya selesai.</div>`;
+  else html = renderProgres();
+  $app.innerHTML = html;
+  bindSwipe();
+}
+function bindSwipe() {
+  const el = document.querySelector('[data-swipe="1"]');
+  if (!el) return;
+  let sx = null;
+  el.ontouchstart = e => { sx = e.touches[0].clientX };
+  el.ontouchend = e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); };
+}
+
+// ---------- EVENTS ----------
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const act = el.dataset.act;
+  if (act === 'tab') { cur.tab = el.dataset.tab; cur.quiz = (cur.tab === 'kuis' || cur.tab === 'ulangi') ? cur.quiz : cur.quiz; if (cur.tab !== 'kuis' && cur.tab !== 'ulangi') {} render(); }
+  else if (act === 'toggleList') { cur.listOpen = !cur.listOpen; render(); }
+  else if (act === 'pick') { prog.day = +el.dataset.g; save(); cur.i = 0; cur.showAns = false; cur.listOpen = false; cur.tab = 'hafalan'; render(); }
+  else if (act === 'prev') go(-1);
+  else if (act === 'next') go(1);
+  else if (act === 'reveal') { cur.showAns = !cur.showAns; render(); }
+  else if (act === 'hafal') { const idx = currentDay().start + cur.i; if (prog.hafal[idx]) delete prog.hafal[idx]; else prog.hafal[idx] = true; save(); render(); }
+  else if (act === 'startDay') { startKuis('day'); render(); }
+  else if (act === 'ans') { answer(+el.dataset.v); }
+});
+
+render();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script></body></html>
